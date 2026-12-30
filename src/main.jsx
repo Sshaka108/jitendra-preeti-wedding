@@ -127,7 +127,7 @@ function App() {
         <div className="intro-copy">
           <p>With the boundless grace of the Almighty,</p>
           <p><b>Smt. Gayatri Devi & Shri Rishipal Singh</b></p>
-<p className="small">Village Kolana, PO Bajna, District Mathura, Uttar Pradesh</p>
+<p className="small">Village Kolana, Bajna, Mathura, Uttar Pradesh</p>
 <p>cordially invite you to bless the wedding of their beloved son</p>
 
 <h3>Jitendra Singh</h3>
