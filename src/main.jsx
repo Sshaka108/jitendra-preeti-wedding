@@ -127,11 +127,15 @@ function App() {
         <div className="intro-copy">
           <p>With the boundless grace of the Almighty,</p>
           <p><b>Smt. Gayatri Devi & Shri Rishipal Singh</b></p>
-          <p>cordially invite you to bless the wedding of their beloved son</p>
-          <h3>Jitendra Singh</h3>
-          <p className="small-amp">with</p>
-          <h3>Preeti</h3>
-          <p>daughter of <b>Smt. Geeta Devi & Shri Manveer Singh</b>.</p>
+<p className="small">Village Kolana, PO Bajna, District Mathura, Uttar Pradesh</p>
+<p>cordially invite you to bless the wedding of their beloved son</p>
+
+<h3>Jitendra Singh</h3>
+<p className="small-amp">with</p>
+<h3>Preeti</h3>
+
+<p>daughter of <b>Smt. Geeta Devi & Shri Manveer Singh</b>.</p>
+<p className="small">Village Sherpur, Pisawa, Aligarh, Uttar Pradesh</p>
           <p className="closing">Your gracious presence and blessings will make this occasion truly memorable.</p>
         </div>
         <div className="family-note"><span>✦</span><p>With warm regards</p><strong>Shri Veerpal Singh · Shri Rishipal Singh</strong><small>And the entire family</small></div>
