@@ -161,11 +161,62 @@ body {
   letter-spacing: 4px;
 }
 
+/* Royal blush and ivory invitation background */
 .intro {
+  position: relative;
+  overflow: hidden;
   background:
-    radial-gradient(ellipse at top, #fffdf8, transparent 70%),
-    #f5ecdf;
+    radial-gradient(
+      ellipse at 10% 15%,
+      rgba(218, 177, 157, 0.25),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 90% 85%,
+      rgba(213, 174, 112, 0.20),
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      #fff8ef 0%,
+      #f7e9e3 48%,
+      #fff5e8 100%
+    );
 }
+
+/* Subtle golden decorative pattern */
+.intro::before {
+  content: "✧";
+  position: absolute;
+  top: 35px;
+  left: 5%;
+  font-size: 100px;
+  color: rgba(167, 125, 72, 0.10);
+  pointer-events: none;
+}
+
+.intro::after {
+  content: "✧";
+  position: absolute;
+  bottom: 35px;
+  right: 5%;
+  font-size: 100px;
+  color: rgba(167, 125, 72, 0.10);
+  pointer-events: none;
+}
+
+/* Keep invitation text above decoration */
+.intro > * {
+  position: relative;
+  z-index: 1;
+}
+
+.intro-copy,
+.intro-copy h3,
+.intro-copy p {
+  color: #4b2433;
+}
+
 
 .intro-copy {
   line-height: 1.7;
@@ -415,4 +466,543 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+/* Floating golden wedding particles */
+.hero {
+  overflow: hidden;
+  isolation: isolate;
+}
 
+.hero::before {
+  animation: borderGlow 5s ease-in-out infinite alternate;
+}
+
+.hero::after {
+  animation: borderGlow 7s ease-in-out infinite alternate-reverse;
+}
+
+.hero-pattern {
+  animation: patternFloat 25s linear infinite;
+}
+
+@keyframes borderGlow {
+  from {
+    opacity: 0.45;
+    box-shadow: 0 0 5px rgba(213,174,112,.1);
+  }
+  to {
+    opacity: 1;
+    box-shadow: 0 0 22px rgba(213,174,112,.25);
+  }
+}
+
+@keyframes patternFloat {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 110px 110px, -110px -110px;
+  }
+}
+
+/* Floating glowing lights */
+.hero-content::before,
+.hero-content::after {
+  content: "✦";
+  position: absolute;
+  color: #f0d8a9;
+  font-size: 22px;
+  opacity: 0;
+  pointer-events: none;
+  animation: sparkleFloat 4s ease-in-out infinite;
+}
+
+.hero-content::before {
+  left: -100px;
+  top: 35%;
+}
+
+.hero-content::after {
+  right: -100px;
+  top: 60%;
+  animation-delay: 2s;
+}
+
+@keyframes sparkleFloat {
+  0%, 100% {
+    opacity: 0;
+    transform: translateY(20px) scale(.5) rotate(0deg);
+  }
+  50% {
+    opacity: .9;
+    transform: translateY(-25px) scale(1.3) rotate(90deg);
+  }
+}
+/* Two falling flower petals */
+.flower-petal {
+  position: absolute;
+  top: -60px;
+  z-index: 2;
+  color: #e8b5bd;
+  font-size: 30px;
+  pointer-events: none;
+  opacity: 0;
+  animation: petalFall 12s linear infinite;
+}
+
+.petal-one {
+  left: 22%;
+  animation-duration: 13s;
+}
+
+.petal-two {
+  left: 75%;
+  animation-duration: 17s;
+  animation-delay: 5s;
+  color: #d8aa65;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -20px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(45px, 350px, 0) rotate(180deg);
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(-30px, 800px, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   ROYAL PALACE HERO + EXACTLY TWO FALLING PETALS
+   These final overrides intentionally replace earlier hero
+   animation rules without changing the rest of the design.
+   ========================================================= */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(35, 8, 20, 0.68), rgba(35, 8, 20, 0.78)),
+    url("https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2019/02/14/0828/Alila-Fort-Bishangarh-P021-Exterior-at-Night.jpg/Alila-Fort-Bishangarh-P021-Exterior-at-Night.16x9.jpg?imwidth=2560")
+      center 48% / cover no-repeat,
+    linear-gradient(135deg, #260b18, #542238 50%, #2b0d1a);
+}
+
+.hero-pattern {
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.12;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+}
+
+.hero::before,
+.hero::after {
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Two individual petal shapes; no extra petal elements are created. */
+.flower-petal {
+  position: absolute;
+  top: -36px;
+  z-index: 2;
+  display: block;
+  width: 17px;
+  height: 27px;
+  color: transparent;
+  font-size: 0;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 90% 8% 90% 8%;
+  background: linear-gradient(135deg, #f5d4d8 0%, #c86e83 55%, #8d344d 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  transform-origin: center;
+  animation-name: weddingPetalFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.petal-one {
+  left: 23%;
+  animation-duration: 11s;
+  animation-delay: 0s;
+}
+
+.petal-two {
+  left: 76%;
+  width: 14px;
+  height: 23px;
+  background: linear-gradient(135deg, #f6dfb5 0%, #d5ae70 58%, #9b6b38 100%);
+  animation-duration: 15s;
+  animation-delay: 5.5s;
+}
+
+@keyframes weddingPetalFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -20px, 0) rotate(0deg);
+  }
+  12% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(55px, 390px, 0) rotate(210deg);
+  }
+  88% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-35px, 790px, 0) rotate(390deg);
+  }
+}
+
+@media (max-width: 700px) {
+  .hero {
+    background-position: center center;
+  }
+
+  .flower-petal {
+    width: 13px;
+    height: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flower-petal {
+    animation: none;
+    display: none;
+  }
+}
+/* Final override: Royal invitation background */
+.intro {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 10% 15%, rgba(218,177,157,.30), transparent 42%),
+    radial-gradient(ellipse at 90% 85%, rgba(213,174,112,.25), transparent 45%),
+    linear-gradient(135deg, #fff3e8, #f1dcd7, #fff0df) !important;
+}
+
+.intro::before,
+.intro::after {
+  content: "✧";
+  position: absolute;
+  font-size: 110px;
+  color: rgba(167,125,72,.15);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.intro::before {
+  top: 25px;
+  left: 5%;
+}
+
+.intro::after {
+  bottom: 25px;
+  right: 5%;
+}
+
+.intro > * {
+  position: relative;
+  z-index: 1;
+}
+/* Royal golden invitation background */
+.intro {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(255,255,255,.55), transparent 40%),
+    radial-gradient(ellipse at 85% 80%, rgba(173,125,48,.20), transparent 45%),
+    linear-gradient(
+      135deg,
+      #e9cf91 0%,
+      #f8e7bd 25%,
+      #dcb66d 55%,
+      #f5dfaa 80%,
+      #d5ad61 100%
+    ) !important;
+}
+
+.intro::before,
+.intro::after {
+  content: "✧";
+  position: absolute;
+  font-size: 110px;
+  color: rgba(107,66,25,.18);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.intro::before {
+  top: 25px;
+  left: 5%;
+}
+
+.intro::after {
+  bottom: 25px;
+  right: 5%;
+}
+
+.intro > * {
+  position: relative;
+  z-index: 1;
+}
+
+.intro-copy,
+.intro-copy h3,
+.intro-copy p {
+  color: #48202f;
+}
+/* Elegant moving golden shimmer */
+.intro {
+  background-size: 200% 200%;
+  animation: goldenShimmer 12s ease-in-out infinite alternate;
+}
+
+@keyframes goldenShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    animation: none;
+  }
+}
+/* Royal floral corner decorations */
+.intro {
+  background-image:
+    url("https://www.transparenttextures.com/patterns/arabesque.png"),
+    linear-gradient(135deg, #e9cf91, #f8e7bd, #dcb66d, #f5dfaa);
+  background-blend-mode: soft-light, normal;
+}
+
+.intro::before,
+.intro::after {
+  font-family: serif;
+  font-size: 115px;
+  color: rgba(107, 66, 25, 0.25);
+  text-shadow: 0 3px 12px rgba(255,255,255,.25);
+}
+
+.intro::before {
+  content: "❀";
+  top: 12px;
+  left: 15px;
+}
+
+.intro::after {
+  content: "❀";
+  bottom: 12px;
+  right: 15px;
+}
+/* Royal celebration timeline */
+.events {
+  position: relative;
+  isolation: isolate;
+}
+
+.event-group-label {
+  display: table;
+  margin: 55px auto 25px;
+  padding: 12px 25px;
+  border: 1px solid #c9a66d;
+  background: linear-gradient(120deg, #4b1c30, #71374c);
+  color: #f5dfb7;
+  border-radius: 30px;
+  box-shadow: 0 5px 18px rgba(53,16,31,.12);
+}
+
+.event-card {
+  border-radius: 8px;
+  margin: 18px 0;
+  background:
+    radial-gradient(circle at 98% 5%, rgba(213,174,112,.13), transparent 28%),
+    linear-gradient(120deg, #fffdf8, #f8eddf);
+}
+
+.event-date {
+  position: relative;
+  background: linear-gradient(145deg, #71374c, #35101f);
+}
+
+.event-date::after {
+  content: "✦";
+  color: #d5ae70;
+  font-size: 17px;
+  margin-top: 9px;
+}
+
+.event-info {
+  padding: 27px 30px;
+}
+
+.event-info h3 {
+  color: #59263a;
+}
+
+.event-info .eyebrow {
+  color: #a77d48;
+}
+
+.event-card:hover .event-date {
+  background: linear-gradient(145deg, #86506a, #4b1c30);
+}
+
+.event-group-label.second {
+  margin-top: 65px;
+}
+
+@media(max-width:700px) {
+  .event-info {
+    padding: 20px 14px;
+  }
+
+  .event-group-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+}
+/* Golden star decorations on both sides */
+.events::before,
+.events::after {
+  content: "✦  ✧  ✦\A   ✧  ✦\A ✦  ✧  ✦";
+  white-space: pre;
+  position: absolute;
+  top: 230px;
+  color: rgba(167, 125, 72, 0.55);
+  font-size: 25px;
+  line-height: 3;
+  letter-spacing: 12px;
+  text-align: center;
+  pointer-events: none;
+  z-index: -1;
+  animation: starGlow 4s ease-in-out infinite alternate;
+}
+
+.events::before {
+  left: -145px;
+}
+
+.events::after {
+  right: -145px;
+  animation-delay: 2s;
+}
+
+@keyframes starGlow {
+  from {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0.85;
+    transform: translateY(-12px);
+  }
+}
+
+@media(max-width: 1100px) {
+  .events::before {
+    left: -45px;
+  }
+
+  .events::after {
+    right: -45px;
+  }
+}
+
+@media(max-width: 700px) {
+  .events::before,
+  .events::after {
+    display: none;
+  }
+}
+/* Floral and star decorations for the final invitation */
+.closing-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.closing-section::before,
+.closing-section::after {
+  position: absolute;
+  content: "✿  ✧  ✦\A  ✧  ❀  ✧\A ✦  ✧  ✿";
+  white-space: pre;
+  color: rgba(167, 125, 72, 0.35);
+  font-size: 32px;
+  line-height: 2.2;
+  letter-spacing: 10px;
+  pointer-events: none;
+  animation: closingSparkle 5s ease-in-out infinite alternate;
+  z-index: -1;
+}
+
+.closing-section::before {
+  top: 15px;
+  left: 20px;
+}
+
+.closing-section::after {
+  bottom: 15px;
+  right: 20px;
+  animation-delay: 2s;
+}
+
+.closing-flower {
+  animation: flowerFloat 4s ease-in-out infinite;
+}
+
+@keyframes closingSparkle {
+  from {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0.9;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes flowerFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(5deg);
+  }
+}
+
+@media(max-width:700px) {
+  .closing-section::before,
+  .closing-section::after {
+    font-size: 19px;
+    letter-spacing: 4px;
+  }
+}
+.hero-date {
+  font-size: 22px;
+  letter-spacing: 3px;
+}

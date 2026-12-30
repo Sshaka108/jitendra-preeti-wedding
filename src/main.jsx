@@ -79,19 +79,43 @@ function App() {
     </header>
 
     <main>
-      <section className="hero" id="home">
-        <div className="hero-pattern"></div><div className="hero-content">
-          <div className="ganesha">ॐ</div><p className="hero-kicker">WITH THE BLESSINGS OF THE ALMIGHTY</p>
-          <OrnamentalMark />
-          <p className="script-line">Together with our families</p>
-          <h1>Jitendra <i>&</i> Preeti</h1>
-          <p className="hero-subtitle">invite you to celebrate the beginning<br/>of their beautiful journey together</p>
-          <div className="hero-rule"><span>✦</span></div>
-          <p className="hero-date">TUESDAY <b>·</b> 16 FEBRUARY 2027</p>
-          <a className="gold-button" href="#events">EXPLORE THE INVITATION <span>↓</span></a>
-        </div>
-        <div className="hero-side left">A CELEBRATION OF LOVE</div><div className="hero-side right">MATHURA · ALIGARH</div>
-      </section>
+     <section className="hero" id="home">
+  <div className="hero-pattern"></div>
+
+  {/* Exactly two falling flower petals */}
+ {Array.from({ length: 26 }, (_, i) => (
+  <span
+    key={i}
+    className="flower-petal"
+    style={{
+      left: `${(i * 37) % 100}%`,
+      animationDuration: `${10 + (i % 8) * 2}s`,
+      animationDelay: `${-(i * 1.7)}s`,
+      transform: `rotate(${i * 35}deg)`
+    }}
+  />
+))}
+
+  <div className="hero-content">
+    <div className="ganesha">ॐ</div>
+    <p className="hero-kicker">WITH THE BLESSINGS OF THE ALMIGHTY</p>
+    <OrnamentalMark />
+    <p className="script-line">Together with our families</p>
+    <h1>Jitendra <i>&</i> Preeti</h1>
+    <p className="hero-subtitle">
+      invite you to celebrate the beginning<br/>
+      of their beautiful journey together
+    </p>
+    <div className="hero-rule"><span>✦</span></div>
+    <p className="hero-date">TUESDAY <b>·</b> 16 FEBRUARY 2027</p>
+    <a className="gold-button" href="#events">
+      EXPLORE THE INVITATION <span>↓</span>
+    </a>
+  </div>
+
+  <div className="hero-side left">A CELEBRATION OF LOVE</div>
+  <div className="hero-side right">MATHURA · ALIGARH</div>
+</section>
 
       <section className="intro section" id="story">
         <div className="section-kicker"><Sparkles size={15}/> A NOTE FROM OUR FAMILIES</div>
@@ -121,7 +145,7 @@ function App() {
         <h2>Two days of joy,<br/><em>one lifetime of memories.</em></h2>
         <div className="event-group-label">SUNDAY · 14 FEBRUARY 2027</div>
         <EventCard day="SUN" date="14" title="Lagan Sagai" time="3:00 PM" place="Family Residence" address="Village Kolana, PO Bajna, District Mathura, Uttar Pradesh" maps="https://www.google.com/maps/search/?api=1&query=Village+Kolana+Bajna+Mathura+Uttar+Pradesh" note="THE FIRST CELEBRATION"/>
-        <EventCard day="SUN" date="14" title="Preeti Bhoj" time="4:00 PM" place="Family Residence" address="Village Kolana, PO Bajna, District Mathura, Uttar Pradesh" maps="https://www.google.com/maps/search/?api=1&query=Village+Kolana+Bajna+Mathura+Uttar+Pradesh" note="DINNER & TOGETHERNESS"/>
+        <EventCard day="SUN" date="14" title="Preetibhoj" time="4:00 PM" place="Family Residence" address="Village Kolana, PO Bajna, District Mathura, Uttar Pradesh" maps="https://www.google.com/maps/search/?api=1&query=Village+Kolana+Bajna+Mathura+Uttar+Pradesh" note="DINNER & TOGETHERNESS"/>
         <div className="event-group-label second">TUESDAY · 16 FEBRUARY 2027</div>
         <EventCard day="TUE" date="16" title="Ghudchadhi" time="4:00 PM" place="Gomti Resort" address="Kher Bypass Road, Aligarh, Uttar Pradesh" maps="https://www.google.com/maps/search/?api=1&query=Gomti+Resort+Kher+Bypass+Road+Aligarh" note="THE WEDDING PROCESSION"/>
         <EventCard day="TUE" date="16" title="Baraat Departure" time="5:00 PM" place="Gomti Resort" address="Kher Bypass Road, Aligarh, Uttar Pradesh" maps="https://www.google.com/maps/search/?api=1&query=Gomti+Resort+Kher+Bypass+Road+Aligarh" note="LET THE CELEBRATION BEGIN"/>
