@@ -1006,3 +1006,58 @@ footer {
   font-size: 22px;
   letter-spacing: 3px;
 }
+/* Mobile hero redesign */
+@media (max-width: 700px) {
+  .hero {
+    min-height: 720px;
+    padding: 65px 28px 45px;
+
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(27, 9, 27, 0.97) 0%,
+        rgba(27, 9, 27, 0.91) 48%,
+        rgba(27, 9, 27, 0.42) 100%
+      ),
+      url("https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2019/02/14/0828/Alila-Fort-Bishangarh-P021-Exterior-at-Night.jpg/Alila-Fort-Bishangarh-P021-Exterior-at-Night.16x9.jpg?imwidth=2560")
+        center bottom / auto 55% no-repeat,
+      linear-gradient(135deg, #260b18, #542238, #2b0d1a);
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .hero h1 {
+    font-size: clamp(52px, 14vw, 65px);
+    line-height: 1;
+    letter-spacing: -1.5px;
+    margin: 18px auto;
+  }
+
+  .hero-subtitle {
+    font-size: 19px;
+    line-height: 1.4;
+  }
+
+  .hero-date {
+    font-size: 15px;
+    line-height: 1.5;
+    letter-spacing: 2px;
+  }
+
+  .ganesha {
+    font-size: 54px;
+  }
+
+  .hero-kicker {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .gold-button {
+    padding: 15px 18px;
+    font-size: 9px;
+  }
+}
