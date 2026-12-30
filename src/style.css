@@ -1061,3 +1061,33 @@ footer {
     font-size: 9px;
   }
 }
+/* Separate groom and bride names */
+.hero-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: clamp(48px, 10vw, 76px);
+  line-height: 1.05;
+  text-align: center;
+}
+
+.hero-names span {
+  display: block;
+}
+
+.hero-names i {
+  display: block;
+  font-size: 0.65em;
+  font-style: normal;
+  line-height: 1;
+  color: #d8b36a;
+  margin: 3px 0;
+}
+
+@media (max-width: 700px) {
+  .hero-names {
+    font-size: clamp(43px, 12vw, 58px);
+    gap: 7px;
+  }
+}

@@ -101,7 +101,11 @@ function App() {
     <p className="hero-kicker">WITH THE BLESSINGS OF THE ALMIGHTY</p>
     <OrnamentalMark />
     <p className="script-line">Together with our families</p>
-    <h1>Jitendra <i>&</i> Preeti</h1>
+    <h1 className="hero-names">
+  <span>Jitendra Singh</span>
+  <i>&</i>
+  <span>Preeti</span>
+</h1>
     <p className="hero-subtitle">
       invite you to celebrate the beginning<br/>
       of their beautiful journey together
