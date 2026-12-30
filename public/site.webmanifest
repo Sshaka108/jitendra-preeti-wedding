@@ -1,0 +1,17 @@
+{
+  "name": "Jitendra & Preeti Wedding Invitation",
+  "short_name": "Jitendra & Preeti",
+  "description": "Digital wedding invitation for Jitendra Singh and Preeti.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8efdf",
+  "theme_color": "#421b2a",
+  "icons": [
+    {
+      "src": "/wedding-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
