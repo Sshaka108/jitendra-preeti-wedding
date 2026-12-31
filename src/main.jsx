@@ -111,7 +111,7 @@ function App() {
   const shareUrl = window.location.href;
 
   const shareText =
-    "With joy in our hearts, we invite you to celebrate the wedding of Jitendra Singh & Preeti on 16 February 2027. View the invitation: " +
+    "With joy in our hearts, we invite you to celebrate the wedding of Jeetendra Singh & Preeti on 16 February 2027. View the invitation: " +
     shareUrl;
 
   useEffect(() => {
@@ -148,7 +148,7 @@ function App() {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: "Jitendra Singh & Preeti — Wedding Invitation",
+          title: "Jeetendra Singh & Preeti — Wedding Invitation",
           text: shareText,
           url: shareUrl
         });
@@ -176,7 +176,7 @@ function App() {
           <span>
             THE WEDDING OF
             <br />
-            <b>JITENDRA & PREETI</b>
+            <b>JEETENDRA SINGH  & PREETI</b>
           </span>
         </a>
 
@@ -238,7 +238,7 @@ function App() {
             <p className="script-line">Together with our families</p>
 
             <h1 className="hero-names">
-              <span>Jitendra Singh</span>
+              <span>Jeetendra Singh</span>
               <i>&</i>
               <span>Preeti</span>
             </h1>
@@ -292,7 +292,7 @@ function App() {
               cordially invite you to bless the wedding of their beloved son
             </p>
 
-            <h3>Jitendra Singh</h3>
+            <h3>Jeetendra Singh</h3>
 
             <p className="small-amp">with</p>
 
@@ -464,7 +464,7 @@ function App() {
           <div className="signature">With love & blessings</div>
 
           <h3>
-            Jitendra Singh <span>&</span> Preeti
+            Jeetendra Singh <span>&</span> Preeti
           </h3>
 
           <p className="family-signoff">
@@ -481,7 +481,7 @@ function App() {
 
       <footer>
         <span>ॐ</span>
-        <p>MADE WITH LOVE FOR JITENDRA SINGH & PREETI</p>
+        <p>MADE WITH LOVE FOR JEETENDRA SINGH & PREETI</p>
         <small>14–16 FEBRUARY 2027 · MATHURA & ALIGARH</small>
       </footer>
     </div>
